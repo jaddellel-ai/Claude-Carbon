@@ -556,7 +556,7 @@ const mPart=new T.ShaderMaterial({uniforms:{...U,tDepth:{value:null},uRes:{value
   vec3 rd=wp-uCam;float dist=length(rd);rd/=dist;
   if(k>.5){float a=smoothstep(1.,.2,abs(q.x))*smoothstep(-1.,.7,q.y);gl_FragColor=vec4(c.rgb*a*c.a*smoothstep(6.,45.,dist)*airT(uCam,rd,dist),0.);return;}
   float r=length(q);if(r>1.)discard;float n=texture(uNoise,q*.19+sd*7.3).r*.6+texture(uNoise,q*.5+sd*3.1).a*.4;
-  float a=smoothstep(1.,.15,r+(n-.5)*1.1)*c.a*sat((sz-mz)/4.)*smoothstep(4.,14.,mz);
+  float a=smoothstep(1.,.15,r+(n-.5)*1.1)*smoothstep(1.,.7,r)*c.a*sat((sz-mz)/4.)*smoothstep(4.,14.,mz);
   if(iBlack(c.rgb)){}
   vec3 em=max(c.rgb-1.,0.),al=min(c.rgb,vec3(1.));vec3 nn=normalize(uRt*q.x+uUp*q.y-uFwd*sqrt(max(0.,1.-r*r)));
   vec3 col=al*(uSunCol/PI*(.35+.5*sat(dot(nn,uSun)+.2)+.25*pow(sat(dot(rd,uSun)),6.))+uAmb)*(.6+.7*n);col=aerial(col,uCam,rd,dist);
